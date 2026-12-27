@@ -1,3 +1,4 @@
+import os
 from flask import Flask
 from flask import render_template
 
@@ -8,5 +9,5 @@ def hello_world():
     return render_template("index.html")
 
 if __name__ == "__main__":
-    app.run(debug=True, port=7000)
+    app.run(port=int(os.getenv("PORT", 7000)), debug=os.getenv("FLASK_DEBUG") == "1")
 
